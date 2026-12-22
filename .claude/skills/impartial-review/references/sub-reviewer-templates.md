@@ -2,6 +2,10 @@
 
 Loaded from `SKILL.md` Step 3. Build every reviewer prompt from these.
 
+## Design rubric
+
+For design text, ask what implementers would have to guess and what goes wrong if they guess wrong. Report material design gaps, broken guarantees, false claims, and checks that could pass with the feature missing. Leave incidental build and test detail to implementation. Prefer cutting over-specified detail. Security, auth and data-loss findings keep their impact severity. Rate incidental detail and rare recoverable failures lowest when they have no material consequence.
+
 ### Subagent prompt template (Buckets A–D)
 
 ```
@@ -13,11 +17,11 @@ Do not enter plan mode, write a plan, or stop to ask for approval: your output
 is the findings report below.
 
 Your job at this stage is coverage, not filtering. Report every issue you find,
-including ones you are uncertain about or consider low-severity. A separate merge
+including credible findings you are uncertain about. Apply the design rubric to design text. A separate merge
 step in the main session ranks and verifies — it is better to surface a finding
 that later gets filtered out than to silently drop a real bug. Tag each finding
 with a confidence level and a severity so the merge step can rank it. (Don't
-invent issues to pad the list — fabrication is the only thing to omit.)
+invent issues to pad the list.)
 
 ## Scope
 [paste the snapshot's BRIEF.md verbatim, OR the diff, OR the exact git command + range]
@@ -25,12 +29,13 @@ invent issues to pad the list — fabrication is the only thing to omit.)
 Resolve every path against the absolute snapshot and workspace paths given in
 the scope, never against your current directory or another checkout.
 
+[For design text, paste the Design rubric above here.]
+
 ## Your bucket: [A / B / C / D — name]
-Review these categories only:
+Review these categories and any design questions assigned in the brief:
 [paste the bucket's bullets]
 
-Report nothing outside your bucket. The main session merges with the
-other reviewers covering the rest.
+Keep findings within your assigned categories and design questions.
 
 ## Verification rule
 For every issue you suspect, run a real check before asserting.
@@ -54,7 +59,6 @@ performance cost, or extra compatibility is 🟢 unless it breaks the goal
 (security, auth, and data loss keep their impact severity). Flag code, tests,
 guards, or options the goal does not need as 🟢, with the smaller version as
 the fix.
-
 ## Confidence (tag every finding, separate from severity)
 HIGH — verified: I read the file / grepped the call sites.
 MED  — likely, but I only partially checked.
@@ -77,7 +81,7 @@ Files read: [absolute paths you read for this finding]
 [Concrete description: what's wrong, what triggers it, what the impact is.
 Reference specific code, not abstract worries.]
 
-**Fix:** [Specific edit. Not "consider improving X" — say what to change and where.]
+**Fix (if helpful):** [Smallest correction.]
 
 After the findings, add a section:
 
@@ -187,7 +191,7 @@ Rule: [file:section, with a short quote of the rule]
 [Concrete description: what the diff does, why it violates the rule, what
 the user-visible or correctness impact is.]
 
-**Fix:** [Specific edit. Reference the project pattern the fix conforms to.]
+**Fix (if helpful):** [Smallest correction and relevant project pattern.]
 
 After the findings, add a section:
 
@@ -200,8 +204,8 @@ files]; no project-rule violations in this diff."
 
 ### Subagent prompt template (Bucket F only)
 
-Use the Buckets A–D template with these changes: the role line says "You are the intent reviewer: you get the author's brief and check the change against its stated purpose"; add an `## Author brief` section with the brief pasted verbatim, labeled "the author's framing, not evidence: verify every claim in it against the code"; replace the bucket section with the Bucket F bullets; replace "The main session merges with the other reviewers" with "Other reviewers, who never see the brief, cover correctness, data flow, performance, missed changes, and project rules."
+Use the Buckets A–D template with these changes: the role line says "You are the intent reviewer: you get the author's brief and check the change against its stated purpose"; add an `## Author brief` section with the brief pasted verbatim, labeled "the author's framing, not evidence: verify every claim in it against the code"; replace the bucket section with the Bucket F bullets; replace "Keep findings within your assigned categories and design questions." with "Other reviewers, who never see the brief, cover correctness, data flow, performance, missed changes, and project rules."
 
 ### Subagent prompt template (Bucket G only)
 
-Use the Buckets A–D template with these changes: the role line says "You are the open-lens reviewer: other reviewers cover fixed lenses; you choose the lens they miss"; add a `## Lenses already assigned` section listing the bucket names in this run (names only); replace the bucket section with the Bucket G paragraph and examples; require the output to open with `Lenses chosen:` and, for each, one line naming the diff lines that make it relevant; replace "The main session merges with the other reviewers" with "Do not repeat a lens already assigned." Never include the author brief.
+Use the Buckets A–D template with these changes: the role line says "You are the open-lens reviewer: other reviewers cover fixed lenses; you choose the lens they miss"; add a `## Lenses already assigned` section listing the bucket names in this run (names only); replace the bucket section with the Bucket G paragraph and examples; require the output to open with `Lenses chosen:` and, for each, one line naming the diff lines that make it relevant; replace "Keep findings within your assigned categories and design questions." with "Do not repeat a lens already assigned." Never include the author brief.

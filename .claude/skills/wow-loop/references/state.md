@@ -12,12 +12,20 @@ Read from section 3 of the wow-loop skill before writing `state.json` or recompu
   "modules": {"<id>": {"paths": [], "gen_dirs": [], "deps": [], "items": [], "fingerprint": "", "phase": "pending|building|reviewing|passed", "rounds": 0, "checks": []}},
   "checks": {"<id>": {"status": "pending|passed|failed|unavailable|stale", "module": "", "gating": true, "evidence": [], "contract_version": 1}},
   "findings": {"<id>": {"check": "", "module": "", "severity": "blocker|major|minor", "gating": true, "evidence": [], "status": "open|fixed|refuted|waived", "note": ""}},
-  "rounds": [{"n": 1, "module": "", "approach": "", "outcome": "", "reports": []}],
+  "rounds": [],
+  "waves": [],
   "limits": {"per_module": 4, "total": 12, "used": 0, "user_override": null},
   "outcome": "in_progress|passed|blocked|budget_exhausted",
   "next_action": ""
 }
 ```
+
+Link each [wave checkpoint](waves.md#checkpoint) from state. Reserve all slots in one
+atomic update to `rounds`, `waves`, `limits.used` and module counts. `per_module` =
+reassessment checkpoint, not extra budget. Keep pre-wave attempts charged on resume.
+
+- `rounds[]`: attempt number, wave ID, candidate ID, module, approach, outcome, report paths.
+- `waves[]`: wave ID, attempt numbers, phase, record path (e.g. `waves/1.json`).
 
 ## Fingerprint
 
