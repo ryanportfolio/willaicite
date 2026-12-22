@@ -15,7 +15,7 @@ Preserve the site's established identity unless a redesign is requested. Keep ex
 
 ## Generate alternatives
 
-Use the image-generation capability actually exposed in the current runtime and follow its applicable instructions. In Codex, prefer the built-in image-generation tool. Claude Code has no image tool of its own; there, use the `codex-image-gen` skill, which drives Codex's image tool through `codex exec`. If no image generator is available, explain the gap and offer copy-ready prompts or an available authorized image workflow. Do not claim images were generated or silently substitute code mockups or a paid API.
+Use the image-generation capability actually exposed in the current runtime and follow its applicable instructions. In Codex, prefer the built-in image-generation tool. Claude Code has no image tool of its own; there, use the `codex-image-gen` skill, which drives Codex's image tool through the shared codex-run runner. If no image generator is available, explain the gap and offer copy-ready prompts or an available authorized image workflow. Do not claim images were generated or silently substitute code mockups or a paid API.
 
 Choose concepts that differ in composition, visual metaphor, hierarchy, or interaction, rather than three recolors of the same layout. Keep content and viewport comparable so the user can judge the design itself.
 
@@ -27,9 +27,9 @@ For animation concepts, show key states or a compact storyboard when useful, and
 
 ## Review and present
 
-Inspect every generated result. Correct obvious copy errors, broken geometry, missing requirements, or alternatives that look effectively identical. Keep refinement targeted rather than regenerating endlessly.
+Inspect every generated result. Correct obvious copy errors, broken geometry, missing requirements, or alternatives that look effectively identical. Keep refinement targeted rather than regenerating endlessly. If you cannot view images, send them to a read-only vision check (one codex-run call, `--role astra --sandbox read-only`, every image attached with `--image`, asking for a flaw list per image) and say which checks ran; OCR checks copy only, not layout. Never describe a layout you have not seen.
 
-Show the images inline with stable numbers and short names. Give each one a sentence explaining its main idea, then recommend one with a concrete reason. Keep commentary brief; the images should carry the decision. Retain accessible image paths and the generation prompts for subsequent refinement.
+Show the images inline with stable numbers and short names: the runtime's image output when it has one, else markdown image syntax `![NN name](<path>)`, never a plain link. Give each one a sentence explaining its main idea, then recommend one with a concrete reason. Keep commentary brief; the images should carry the decision. Retain accessible image paths and the generation prompts for subsequent refinement.
 
 When the user selects an option, use that exact image as the reference for further edits and preserve its defining shapes, proportions, layout, and approved details. Change only what the user requests. If implementation is later requested, carry forward the selected image and a short note on its defining details and intended motion; validate the built result against the image rather than approximating it from memory.
 

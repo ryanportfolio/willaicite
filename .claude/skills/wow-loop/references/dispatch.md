@@ -1,12 +1,13 @@
 # Dispatch
 
-Read from the wow-loop skill: role briefs and the browser rule before each dispatch, the critic report schema in section 5, the bakeoff in section 6, blind judging in section 7.
+Read from the wow-loop skill: role briefs and the browser rule before each dispatch, the critic report schema in section 5, blind judging in section 7.
 
 ## Role briefs (what each dispatch must contain)
 
 - Director: recon output, reference identity, user goal, item list if any; returns `spec.md` and `bar.md` per section 2.
-- Implementer: contract, module, its items, allowed paths, ranked findings, local checks, capture hook, browser rule; returns the section 4 report.
-- Critic: contract, references, baseline captures, artifact access, capture instructions, browser rule, severity anchors, report schema, lens; never the user's target score; returns the section 5 report. Open findings arrive as a second message.
+- Implementer: incumbent, contract, module and items, assigned approach, isolated paths, ranked findings, prior wave lessons, local checks, capture hook, browser rule, freeze point; returns section 4 report.
+- Same implementer, read-only follow-up: all frozen outputs and matched evidence → [three-way comparison](waves.md#freeze-then-compare).
+- Critic: contract, references, baseline captures, isolated access to assigned artifact, capture instructions, browser rule, severity anchors, report schema, lens → section 5 report. Never send target score, builder claims, peer reports or rival verdicts. Only after first verdict send relevant open incumbent findings for resolution.
 - Judge: pairs labeled A and B only, the contract criteria list, browser rule if it must render; returns preference, reasons, criteria per pair.
 
 ## Browser rule: Drive
@@ -18,10 +19,6 @@ Carried verbatim, with the Launch part from the skill's invariants, into every s
 ## Critic report
 
 Report is JSON, parsed by the orchestrator, so no finding is lost to vocabulary drift: `fingerprint`, `contract_version`, `checks: {id: {status: passed|failed|unavailable, evidence: []}}`, `findings: [{id, check, module, item, severity: blocker|major|minor, gating: bool, evidence: [], measurement, reproduction, repair}]`, `resolutions: {prior_id: fixed|open|refuted, with evidence}` for every open finding handed over in the second message, `gaps: []`.
-
-## Bakeoff
-
-Failing a third time may justify a bakeoff within remaining budget and exposed capacity: two fresh implementers in separate worktrees get the same finding, both results are captured under the same rig, and one fresh judge picks between them blind (same product, so blinding holds); the winner's diff lands, the loser's worktree goes.
 
 ## Blind judging
 

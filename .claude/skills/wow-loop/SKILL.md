@@ -7,7 +7,7 @@ description: "Evidence-gated review + repair loop, one deliverable or set of lik
 
 Improve one deliverable, or every item in a set of like items, until independent critics, working from their own captures and measurements, establish that it meets a written quality contract. State and evidence persist on disk so a later invocation resumes from the weakest module instead of starting over.
 
-Target comes from `$ARGUMENTS` or the conversation, including any score the user names as the bar (section 2, "Target score"). A request only to rate or score something, with no improvement asked for, is outside this loop: answer it directly or ask whether to run the loop. Explicit invocation runs the loop even for a small deliverable; scale agent count to the task. Use `arena` when the solution shape is open, `lab` when the user wants to hand-tune values. Neither is a prerequisite.
+Target comes from `$ARGUMENTS` or the conversation, including any score the user names as the bar (section 2, "Target score"). A request only to rate or score something, with no improvement asked for, is outside this loop: answer it directly or ask whether to run the loop. Explicit invocation runs the loop even for a small deliverable. Use `arena` when the solution shape is open, `lab` when the user wants to hand-tune values. Neither is a prerequisite.
 
 When recording review evidence or presenting before/after artifacts, read the packaged
 [evidence report](references/evidence-report.md) and retain this workflow's acceptance gates.
@@ -16,7 +16,7 @@ Carry its applicable evidence requirements into critic briefs.
 ## Invariants (hold every round)
 
 - Self-review never establishes acceptance. Reading code never establishes a visual. Every visual verdict comes from a capture the verdict-giver read.
-- One writer per file set at a time. Parallel implementers only on modules with disjoint artifact paths and separate build dirs and ports.
+- Default: three concurrent writers on one module, one per isolated copy. Never share writable paths, build directories or ports.
 - Critics and judges write captures and reports, never the deliverable.
 - Verdicts are binary per check and per finding. No numeric quality scores, judged, computed, or reported; they drift upward every round. A score the user names is converted once into the contract (section 2); the loop never produces a score of its own, and only the final report quotes the user's wording.
 - Critics and judges never see the user's target score, earlier verdicts before their own assessment, or the builder's hopes.
@@ -47,13 +47,13 @@ One director writes `spec.md` (exact values: dimensions, tokens, timing tables, 
 
 `bar.md` is torn down from one named reference the user, the conversation, or the director supplies: a specific model, page, video, or document. Record the reference identity and store its captures or excerpts under `captures/reference/`. Mechanisms, not adjectives. Examples: [contract](references/contract.md#mechanism-examples). If no reference exists, derive checks from the user's goal and say so in `bar.md`.
 
-Each check gets a stable ID and records: requirement; gating or advisory; module or whole; reference or rationale; state, view, or interaction to inspect; method; pass condition with tolerance; dependencies. Method is `scripted` (dimensions, page count, text present, colors, console errors, frame time, triangle count, foot slide, clipping depth, win rate over fixed seeds: anything a script can measure; prefer it wherever a criterion allows) or `judged` (composition, fidelity, motion, taste). Scripted checks go into `check.sh` (or the project's test runner) and run after relevant edits without an additional critic invocation; critics are dispatched only once every gating scripted check passes (advisory scripted failures are recorded, not blocking); the baseline pass is the one exception. The experience critic judges the visual list; the engineering critic independently reruns relevant scripted checks too. Five to twelve checks per module is the working range. Separate reference fidelity, comparative appeal, functional correctness, and performance; a pass in one says nothing about another. Freeze the contract before implementation. Amendments append a version and named checks.
+Each check gets a stable ID and records: requirement; gating or advisory; module or whole; reference or rationale; state, view, or interaction to inspect; method; pass condition with tolerance; dependencies. Method is `scripted` (dimensions, page count, text present, colors, console errors, frame time, triangle count, foot slide, clipping depth, win rate over fixed seeds: anything a script can measure; prefer it wherever a criterion allows) or `judged` (composition, fidelity, motion, taste). Scripted checks go into `check.sh` (or the project's test runner) and run after relevant edits without an additional critic invocation; acceptance review requires every applicable gating scripted check passing. Record advisory failures. Baseline and [progress-only reviews](references/waves.md#select-without-weakening-acceptance) can diagnose failing builds but never establish acceptance. The experience critic judges the visual list; the engineering critic independently reruns relevant scripted checks too. Five to twelve checks per module is the working range. Separate reference fidelity, comparative appeal, functional correctness, and performance; a pass in one says nothing about another. Freeze the contract before implementation. Amendments append a version and named checks.
 
 **Target score.** When the user names a score ("get it to 8/10"), settle three things once, before the contract freezes: which items it covers; that it applies to every item, never the average ("get them to 8" means each one); and the benchmark it is judged against, which becomes the `bar.md` reference. Read the number on the user's own scale. At 90% of the top or higher (9 or 10 of 10, 90 of 100, 5 of 5), or "dial it to 11", it means standard acceptance (section 8). Lower means the user accepts visible flaws: propose which named checks become advisory for this run and why, let the user confirm, and record the result as a contract amendment with a neutral ID (`relax-1`) that does not reveal the target. The user's wording lives only in `state.json`, which no critic or judge receives. Nothing is inferred from the number alone. If the user cannot be asked, keep standard acceptance and say so. A bar the user states as standing policy for a kind of work is offered for `/recall save` at acceptance.
 
-**Modules.** Split when parts can be built and reviewed on their own; a compact artifact stays one module. Each module lists its artifact paths (disjoint from other modules), dependencies, and local checks. Always define whole-deliverable checks: composition, integration, transitions, full playback, complete user journey. Passing parts do not establish a coherent whole.
+**Modules.** Prefer one module; split only for clear independent build/review benefits. Each module lists its artifact paths (disjoint from other modules), dependencies, and local checks. Always define whole-deliverable checks: composition, integration, transitions, full playback, complete user journey. Passing parts do not establish a coherent whole.
 
-**Items.** When the deliverable is a set of like things (49 icons, every skill card, each page of a deck), write one shared rubric of three to six checks, instantiated per item as `<check>@<item>`, plus item-specific checks only where an item differs. The item is the review unit: each gets its own captures and verdicts, never one verdict for the set. The module stays the writing unit: items that share files (one sprite sheet, one card component) belong to the same module, which one writer owns. Critics may review items in batches within capacity. Rank repair work by the check failing on the most items (a shared cause), then the most failed gating checks per item, then highest severity.
+**Items.** When the deliverable is a set of like things (49 icons, every skill card, each page of a deck), write one shared rubric of three to six checks, instantiated per item as `<check>@<item>`, plus item-specific checks only where an item differs. The item is the review unit: each gets its own captures and verdicts, never one verdict for the set. The module stays the writing unit: items that share files (one sprite sheet, one card component) belong to the same module, with one writer per isolated copy. Critics may review items in batches within capacity. Rank repair work by the check failing on the most items (a shared cause), then the most failed gating checks per item, then highest severity.
 
 **Medium checks.** Read [medium checks](references/contract.md#medium-checks) before writing the contract or briefing the director, and pick what applies.
 
@@ -67,17 +67,30 @@ Read [state](references/state.md) before writing `state.json` or recomputing a f
 
 Detailed evidence stays in `reports/` and `captures/`; the JSON holds paths and statuses only. Findings history is kept, never overwritten.
 
-Default budget: 12 implementation-and-review rounds for the whole run, including initial attempts, failed/interrupted attempts, bakeoff candidates, and repairs after final review. Reserve one attempt before each writer starts; review-only passes, including the baseline, do not consume implementation rounds. In items mode a round is one writer dispatch on one module, however many items it repairs, and `per_module` counts those dispatches. Track critic retries separately, and change the evidence method after two consecutive identical review failures. Resume preserves counts. Explicit user round/time/cost/review limits replace defaults and remain binding. At exhaustion, finish the current review and required read-only acceptance checks; checkpoint `budget_exhausted` and request more budget only if further implementation is needed. A budget of zero allows inspection, not implementation.
+Default: 12 implementation attempts across entire run = four full waves. One round =
+one writer on one module, regardless of item count. Reserve whole wave (default three) before
+launch, including first builds and repairs after final review. Failed or interrupted
+reservations still count. Resume never resets counts. Baseline, peer comparison and
+review-only passes cost no implementation attempts. Track critic retries separately;
+change evidence method after two consecutive identical review failures. Explicit user
+round, time, cost and review limits remain binding and override defaults. Finish pending
+review and required read-only checks within those limits even when no full wave fits.
 
 ## 4. Build
 
-One implementer per module, briefed with the contract, the target module, its open findings ranked, allowed paths, `check.sh`, and the local checks. For a small target the orchestrator may implement itself; independence comes from the critics, not the builder. The implementer runs `check.sh` and self-verifies with the capture hook before returning: held-state captures at the named beats or views, one natural run, and it reads its own captures. Its report names changed files, states tested, evidence paths, known limits, remaining work. Treat the report as a claim.
+Read [wave protocol](references/waves.md) before implementation and on resume.
+Default for every build or repair: launch three isolated writers simultaneously from the same
+incumbent on the same module. Freeze outputs → each writer compares all three →
+independent critique → keep incumbent unless evidence proves improvement. Feed lessons
+from all three to every writer in the next trio. Never silently fall back to solo work.
 
-Repairs go to the same implementer via SendMessage (it keeps its context and reproduces cheaper) until a check fails twice on its approach; then a fresh implementer with the recorded cause and a different approach. Stop edits before review; review binds to the fingerprint it inspected, and any later edit marks that review `stale`.
+Each implementer runs `check.sh`, captures named beats or views plus one natural run,
+reads captures and reports changed files, states tested, evidence paths, limits and
+remaining work. Reports are claims. Edits invalidate reviews of changed fingerprints.
 
 ## 5. Critique
 
-Two fresh critics per round, distinct lenses, each briefed to disprove the work. They get the contract, references, baseline, artifact access, capture instructions, the browser rule, the severity anchors, and the required report schema. They do not get builder explanations, the user's target score, or prior verdicts until after their initial assessment; then they get the open findings for explicit resolution checks. A finding not mentioned is not fixed.
+Two fresh critics per eligible candidate, distinct lenses, each briefed to disprove the work. They get the contract, references, baseline, artifact access, capture instructions, the browser rule, the severity anchors, and the required report schema. They do not get builder explanations, the user's target score, or prior verdicts until after their initial assessment; then they get the open findings for explicit resolution checks. A finding not mentioned is not fixed.
 
 Severity anchors, carried verbatim into every critic brief so severity means the same thing every round:
 
@@ -92,11 +105,17 @@ Report is JSON in the [critic report](references/dispatch.md#critic-report) sche
 
 ## 6. Repair loop
 
-The orchestrator reconciles findings against evidence and contract; disputed findings get a recorded reason, not silent deletion. When the orchestrator disputes a judged gating verdict or its severity, or the implementer contests one with evidence, one second fresh experience critic judges that check from its own captures without seeing the first verdict; the stricter verdict stands unless a measurement refutes it, and the check is not re-judged again on the same fingerprint. Only the user waives a gating finding. Confirmed gating findings, ranked, go to the implementer (section 4). It reproduces each defect before fixing and proves each fix with a fresh capture under the same conditions. Rerun failed checks and every check the fix could affect, including the checks of every item in a module whose shared files changed; keep unrelated passes.
+The orchestrator reconciles findings against evidence and contract; disputed findings get a recorded reason, not silent deletion. When the orchestrator disputes a judged gating verdict or its severity, or the implementer contests one with evidence, one second fresh experience critic judges that check from its own captures without seeing the first verdict; the stricter verdict stands unless a measurement refutes it, and the check is not re-judged again on the same fingerprint. Only the user waives a gating finding. Rank confirmed gating findings for next trio (section 4). Each implementer reproduces assigned defects before fixing and proves each fix with a fresh capture under the same conditions. Rerun failed checks and every check the fix could affect, including the checks of every item in a module whose shared files changed; keep unrelated passes.
 
-After each round, send the user one update: for the items or modules touched, the before and current captures and the change in gating checks passed and open findings by severity.
+After each wave, send one update covering all attempts: approaches, comparison gaps,
+selection or retention reason, budget left, before/current captures for touched items
+or modules, change in gating checks passed and open findings by severity.
 
-Stagnation: the same check failing twice records the observed cause and forces a changed approach (implementation, decomposition, or evidence method), never a lowered bar. On a third failure, read [bakeoff](references/dispatch.md#bakeoff). Four rounds on one module is a reassessment checkpoint: rescope, change strategy, or ask the user; it is not a pass and not an automatic stop. Exhausting the total budget blocks new writers, not the last attempt's review or required read-only checks; record unmet checks and `next_action`. A missing capability or external prerequisite yields `blocked`. Identical attempts without new evidence or a changed approach do not run.
+Same check fails two waves running → record cause and change approach, decomposition
+or evidence method. Before a wave would reach or cross four attempts on one module,
+reassess strategy within remaining budget. Never lower the bar or repeat identical
+attempts without new evidence. Record unmet checks and `next_action` on stopping.
+A missing capability or external prerequisite yields `blocked`.
 
 ## 7. Whole deliverable and blind judging
 
