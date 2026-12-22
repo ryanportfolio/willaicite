@@ -1,16 +1,18 @@
 ---
-description: "Pressure-test a recommendation with one fresh reviewer: on /why, or before presenting own weighty rec (hard to undo, 2+ real options, real time or money at stake). Never from ordinary why questions or paraphrases."
+description: "Pressure-test a recommendation, or a just-made change the user points /why at, with one fresh reviewer: on /why, or before presenting own weighty rec (hard to undo, 2+ real options, real time or money at stake). Never from ordinary why questions or paraphrases."
 ---
 
 # Why
 
 User typed `/why` on a recommendation you just gave (library, approach, file layout, fix, tradeoff call). Give a quick, honest look: why it matters, real reasoning, what it might be missing. They can already see the pick: don't re-explain the conversation; explain and pressure-test the *pick*.
 
-**Triggers:** the explicit `/why` command, or self-run before you present a weighty recommendation (see "Self-run mode" below and the caveman skill's questions rule). The word "why" used normally in conversation is not a trigger — never fire on it.
+**Triggers:** the explicit `/why` command, or self-run before you present a weighty recommendation (see "Self-run mode" below). The word "why" used normally in conversation is not a trigger — never fire on it.
 
 Not `/impartial-review`: one fresh subagent for distance, rest done yourself, fast.
 
 ## Step 1: Lock onto what's being reviewed
+
+First check the argument. If it names work already done (`/why this change`, `/why the diff`, `/why the retry wrapper you added`), go to "Change mode" below and skip the rest of this step. Otherwise:
 
 - **Default: the assistant message directly before the user's `/why`** — your own immediately-preceding turn. Don't scan further back unless that turn has nothing to review.
 - Argument given (`/why the caching approach`, `/why picking Wouter`) → it scopes or redirects: maybe a specific pick inside that turn, or an earlier one. Honor the argument over the default.
@@ -34,12 +36,26 @@ Before dispatch → read [references/reviewer.md](references/reviewer.md) (model
 
 ## Self-run mode
 
-When you run this yourself before presenting a pick:
+Run this yourself before presenting a weighty pick: one that is hard to undo, has two or more real options, or puts real time or money at stake. Skip it for a simple yes or no.
 
 - The pick under review is the recommendation you are about to give, not your previous turn. Feed the subagent that draft plus the user message that prompted it.
 - Do Steps 2 and 3 as written.
 - Skip the Step 4 review format. Present the refined recommendation in the session's normal style with one added line: `Pressure-tested (/why): <what the reviewer changed or confirmed>`. If the check overturns the pick, lead with the new pick and say why on that line.
 - No file edits for the pick until the user answers.
+
+## Change mode
+
+Use this only when the user points `/why` at a change already made. Assume the code works, and ask whether the change should exist in this form. Finding bugs belongs to `/impartial-review` or `/code-review`; if you notice one, name it and move on.
+
+- **Target:** the uncommitted changes (`git status --short`, `git diff`, `git diff --staged`, and the contents of new files), narrowed to what the user named. If there are none, use the latest commit. If neither fits, say so and stop.
+- **Goal:** state in one line what the change was meant to do. Judge it against that.
+- **Project rules:** check it against `CLAUDE.md` and the matching `.claude/reference/` file, such as `pitfalls.md`. A change that works but breaks a project rule should not ship as it is.
+- **Reviewer:** follow Step 3, but give the reviewer only the target (new files included) and the goal line. Leave out credentials and environment files. Ask for the strongest honest case against keeping the change:
+  - Does it do more than the goal needs?
+  - Is it needed at all, or does it treat a symptom?
+  - What else could it affect, and how hard is it to undo once it lands?
+  - Is there a smaller way to reach the same goal?
+- **Answer:** use the Step 4 shape, with the change as the pick, but put what's wrong with it before the reasons to keep it. Replace the bottom line with a verdict: **keep**, **revise** or **drop**, how sure you are, and the one thing that would change it. Give a good change a plain "keep"; don't invent objections. Make no edits until the user answers.
 
 ## Session-brief mode
 
@@ -53,6 +69,6 @@ Brief opens with a `/why` step (session chip from `start_session` `own_initiativ
 
 ## Step 4: Write the review
 
-Before writing → read [references/review-format.md](references/review-format.md) (section rules, style, worked example, anti-patterns). Shape: one-line restate → `### Why it matters` (1-3 sentences, only fixed header) → real reasoning → what it could be missing (incl. reviewer's flags) → alternatives only if real → calibrated bottom line. Short. Terse fragments without abbreviations or arrows, even in caveman ultra.
+Before writing → read [references/review-format.md](references/review-format.md) (section rules, style, worked example, anti-patterns). Shape: one-line restate → `### Why it matters` (1-3 sentences, only fixed header) → real reasoning → what it could be missing (incl. reviewer's flags) → alternatives only if real → calibrated bottom line. Short, in normal grammar, no abbreviations or arrows.
 
 This skill **reviews and explains — it does not implement.** No file edits while running it. If the review changes the user's mind, that's a separate follow-up. Session-brief mode is the one exception: after a confirmed or refined check, the brief's own work proceeds.

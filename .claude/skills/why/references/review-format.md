@@ -21,24 +21,24 @@ A real header (`### Why it matters`). One to three sentences: the stakes, the pr
 - **Honest over flattering.** The value is surfacing weak spots — the user can already see the pick. If a harder look shows the recommendation was wrong or weak, lead with that; self-correcting here is a feature.
 - **Specific over generic.** "Wouter has no built-in data loaders, so route-level data fetching you bolt on yourself" beats "there are tradeoffs to consider."
 - **Don't re-litigate the thread.** Review the pick, not the conversation.
-- **Render the review as terse fragments without abbreviations or arrows**, even when the session runs caveman ultra. A review carries reasoning and nuance that ultra's compression mangles; plain fragments stay terse but readable. Resume the session's normal mode afterward. If the session isn't in caveman at all, just write plainly.
+- **Short, in normal grammar.** No abbreviations or arrows.
 
 ## Worked example
 
-Pick under review: *"Use Wouter instead of React Router for the new settings pages."* One illustrative `/why` response (shape, not wording; terse fragments):
+Pick under review: *"Use Wouter instead of React Router for the new settings pages."* One illustrative `/why` response (shape, not wording):
 
 > **Pick:** Wouter for the new settings pages, not React Router.
 >
 > ### Why it matters
-> Routing lib bakes into every page. Swap later = migration tax across whole app. Cheap to get right now, expensive to redo.
+> Every page depends on the router, so switching later means changing the whole app. It is cheap to get right now.
 >
-> **Real reasoning:** repo already runs Wouter everywhere. Driver = consistency + tiny size (~1.5kb), not feature count. Matching existing app beats a marginally richer router.
+> **Real reasoning:** the repo already uses Wouter everywhere. Staying consistent matters more here than a few extra features.
 >
-> **Could be missing:** Wouter has no built-in data loaders / nested-route data fetching — settings pages with per-route async data → you hand-roll the loader + suspense yourself. No route-level code-split helper either. Fresh-eyes flag: assumes settings stays flat; if it grows multi-step wizard flows, Wouter's model gets awkward.
+> **Could be missing:** Wouter has no built-in data loading, so any settings page that fetches its own data needs that code written by hand. The reviewer also pointed out that this assumes settings stays simple. Multi-step flows would be awkward in Wouter.
 >
-> **Alternative:** React Router only if settings becomes its own data-heavy sub-app. Not worth the inconsistency otherwise.
+> **Alternative:** React Router, but only if settings becomes its own data-heavy app.
 >
-> **Bottom line:** Right call, high confidence. Flip only if settings needs route-loaders → revisit then, don't pre-build.
+> **Bottom line:** right call, high confidence. Revisit it only if settings pages need to load data per route.
 
 Note the shape: one-line restate → `Why it matters` header → reasoning → honest gaps (incl. the subagent's flag) → alternative → calibrated bottom line. Short.
 
