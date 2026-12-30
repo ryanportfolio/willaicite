@@ -20,7 +20,7 @@ What each depth can reach, by stage:
 
 ## 2. Capture the real screens
 
-- **Web**: headed Chrome, never headless, offscreen and muted (`launchPlacedChrome()` where the repository has it, otherwise `--window-position=-2400,-2400 --mute-audio`). Render at a phone width (375 px unless the product names another) and at desktop. Scroll slowly to the bottom and wait for lazy-loaded sections before a full-page capture. Wait at least 20 seconds for anything that opens on a timer. Tab through the primary path once with the keyboard (SC3).
+- **Web**: headed Chrome, never headless, offscreen and muted (`connectSharedChrome()` (repo `scripts/lib/shared-browser.mjs`, else `~/.claude/scripts/shared-browser/`) where either exists, otherwise `--window-position=-2400,-2400 --mute-audio`). Render at a phone width (375 px unless the product names another) and at desktop. Scroll slowly to the bottom and wait for lazy-loaded sections before a full-page capture. Wait at least 20 seconds for anything that opens on a timer. Tab through the primary path once with the keyboard (SC3).
 - **Native app**: use a simulator or emulator, or the owner's screenshots. Purchases and cancellations through an app store happen in the store's own sheets and the phone's subscription settings; judge the app's screens before and after them.
 - **States**: capture the ones this depth can reach (logged out and in, empty, loading, error, trial, paid). List the rest under "Not checked"; do not guess what they look like.
 

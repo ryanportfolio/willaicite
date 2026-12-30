@@ -41,7 +41,7 @@ Ask only what you cannot find out. Defaults in brackets.
 1. **Inventory.** Read the code and write `inventory.md`: every capability with `file:line` citations, conditions and a non-obvious score. Then `STORYBOARD.md`: chosen chapters, verb-led titles, takeaways of 14 words or fewer, CTA routes, beat sheets. Get the owner's OK on the storyboard. See [inventory.md](references/inventory.md).
 2. **Fidelity kit.** Production CSS and route chunks, theme switch, fonts, icon set, strings, live lists, reference captures of each screen in each theme. See [fidelity.md](references/fidelity.md).
 3. **Contract and a reference chapter.** Fill in [scene-contract.md](references/scene-contract.md) as `SCENES.md`. Build the first chapter yourself, end to end through review, so builders have a finished example.
-4. **Parallel builders.** One subagent per chapter or small group, briefed with [builder-brief.md](references/builder-brief.md). Each owns its scene file and its own browser and reports what the real UI lacks.
+4. **Parallel builders.** One subagent per chapter or small group, briefed with [builder-brief.md](references/builder-brief.md). Each owns its scene file and its own browser context and reports what the real UI lacks.
 5. **Review loop.** Run [review-checklist.md](references/review-checklist.md): ship-check, class check, determinism in every theme, contact sheets, spot checks at taps and transitions, fidelity against reference captures, truth of the copy, a 1x watch, keyboard and screen-reader basics, the embed, and the viewer questions from motion-design's `references/critique.md` as adapted in its step 9. Fix and repeat until it passes.
 6. **Integrate.** Embed with the iframe protocol in [player-api.md](references/player-api.md); `templates/host-embed.html` is a working host. Set `parentOrigin`, run `node checks/ship-check.mjs` (it fails on a wildcard origin, mismatched ids, off-site CTAs, missing alt text and long takeaways), and agree with the owner how it ships and who re-checks it.
 7. **Export (only if asked; experimental).** [export.md](references/export.md): Element Capture into WebCodecs, measured on one Windows machine at one window geometry, with capture start failing now and then. Tell the owner that before relying on it. Never a screenshot per frame without the owner's OK.
@@ -59,7 +59,7 @@ Ask only what you cannot find out. Defaults in brackets.
 - **The stage is a picture, not the product.** The player makes it inert and hidden from assistive tech, so each chapter needs `alt` text describing what it shows. Keep the pause button, Space-to-pause and the reduced-motion default; a tour longer than 5 s with no pause fails WCAG 2.2.2.
 - **Embed safely.** `parentOrigin` set to the host's exact origin, CTAs as same-origin paths only, and the player served with a CSP `frame-ancestors` for that origin. `checks/ship-check.mjs` enforces the first two.
 - **Product bugs go to the owner.** Purged classes, contrast failures, leaking error strings: one list, `product-bugs.md`, never silently fixed or silently copied.
-- **One browser per agent.** Check scripts launch their own headed Chrome, offscreen and muted. Never a shared MCP browser for builders, never headless, never minimized.
+- **One browser context per agent.** Check scripts join the Chrome all sessions share, or launch a headed one, offscreen and muted. Never an MCP browser for builders, never headless, never minimized.
 - **Screenshots and exports outside the repo:** the machine's screenshot folder and an artifacts folder for video, written `<screenshots>` and `<artifacts>` in the commands of these references. Pass these paths into every brief.
 - **Secrets stay in files.** Read the test account from its secret file, never print it, delete cached sessions (`capture-refs.mjs` does this unless told to keep it).
 - **Tuning by eye goes through knobs.** When the owner should settle speeds or feel, expose live sliders with a Copy settings JSON button in the scratch lab; bake the values into constants after. Knobs never ship.
@@ -72,7 +72,7 @@ Ask only what you cannot find out. Defaults in brackets.
 - CSS transitions from product classes (`transition-colors`, `transition-all`) make scrubbing non-deterministic; the determinism check finds them.
 - A panel shown beside a view when the real app replaces the view. Compare layouts with reference captures, not just components.
 - Caption text inheriting a dark body colour on a transparent embed. Set each theme's `ink` in `tour.config.js`.
-- Two agents on one browser deadlock or steal each other's pages.
+- Two agents on one MCP browser deadlock or steal each other's pages.
 - Contact sheets miss mid-transition collisions; spot-check transition midpoints.
 - Stated tour length estimated instead of computed from chapter durations plus gaps.
 - A scene id that differs from its file name: chapter order silently falls back to `order`. The player logs an error and ship-check fails.

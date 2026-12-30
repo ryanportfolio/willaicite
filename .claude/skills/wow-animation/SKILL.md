@@ -65,7 +65,7 @@ Speed comes from fan-out.
 
 Subagents never see this skill. Paste these into each brief that renders, captures or writes copy:
 
-- Headed Chrome on the real GPU, offscreen and muted: `launchPlacedChrome()` if the repo has it, else `--window-position=-2400,-2400 --mute-audio` on the first window. Never headless for motion claims, never minimized.
+- Headed Chrome on the real GPU, offscreen and muted. Ordinary checks (layout, text, static captures) share one Chrome through `connectSharedChrome()` (repo `scripts/lib/shared-browser.mjs`, else `~/.claude/scripts/shared-browser/shared-browser.mjs`), each agent in its own `browser.newContext()`. With neither helper, launch Chrome with `--window-position=-2400,-2400 --mute-audio`. Frame timing, heavy WebGL and video capture open their own: `launchPlacedChrome()` if the repo has it, else `--window-position=-2400,-2400 --mute-audio` on the first window. Never headless for motion claims, never minimized.
 - Screenshots, stills and contact sheets go to the machine's screenshot folder when the user's instructions name one, keeping the relative path they would have had in `.tmp/`; otherwise `.tmp/`. Pass the exact path into the brief and report where they went.
 - Every on-screen string and number comes from `facts.md`. No periods in display text. On-screen copy passes the `writing` skill (no em dashes, no puffery).
 - Flash limits per motion-design. Reduced motion only when the owner asks.

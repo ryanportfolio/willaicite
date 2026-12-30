@@ -26,7 +26,7 @@ Each brief standalone, reviewer has no session context:
 
 - scope: repo path, base = `git merge-base origin/<target> <head>` SHA (not `origin/<target>` tip: once target moves, two-dot diff from tip shows target's new commits as PR reverts), head SHA, `git diff <base>..<head>` as the diff;
 - files to read + area to cover; other 3 areas named, running in parallel, so it stays in its own;
-- browser work (if any): own Chrome via repo's `launchPlacedChrome()` or `--window-position=-2400,-2400`, `--mute-audio`; never shared `mcp__playwright-iso__*` tools (one browser per session, other reviewers run at same time);
+- browser work (if any): own `browser.newContext()` in shared Chrome via `connectSharedChrome()` (repo `scripts/lib/shared-browser.mjs`, else `~/.claude/scripts/shared-browser/`); own Chrome only for frame timing, heavy 3D or special launch flags; `--window-position=-2400,-2400`, `--mute-audio` when launching; never `mcp__playwright-iso__*` tools (other reviewers run at same time);
 - bug classes in priority order: false success (reports pass/clean/done when it isn't), then wrong results on common real inputs, then crashes;
 - PR's goal in 1-2 sentences + scope rule: finding only on another path, a rare input, a small perf cost, or extra compatibility = 🟢 unless it breaks the goal (security, auth, data loss keep impact severity); code, tests, guards or options the goal doesn't need = 🟢 finding, fix = smaller version;
 - what earlier rounds already fixed (this session's fix commits + findings), so it hunts new bugs;
