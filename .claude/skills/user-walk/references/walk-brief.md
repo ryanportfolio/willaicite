@@ -1,6 +1,6 @@
 # Walker brief
 
-Main session per goal: `start` driver in `<run>/goal-<n>/` (with `--goal`, `--known`, `--max-actions`, `--skip`, `--origin`, `--storage-state`, `--shots <shots root>/goal-<n>`), then spawn fresh agent with brief below (Claude: Agent tool, `model` omitted, judgment + browser work; Codex: exposed multi-agent tools). Max 4 walkers at once; each own folder, own Chrome, own screenshot folder.
+Main session per goal: `start` driver in `<run>/goal-<n>/` (with `--goal`, `--known`, `--max-actions`, `--skip`, `--origin`, `--storage-state`, `--shots <shots root>/goal-<n>`), then spawn fresh agent with brief below (Claude: Agent tool, `model` omitted, judgment + browser work; Codex: exposed multi-agent tools). Max 4 walkers at once; each own folder, own browser context, own screenshot folder.
 
 Brief holds only: goal, site URL, driver command with absolute paths. Never map, known path, step counts, budget, code paths, feature names from code, or other goals' results. Do not paraphrase goal into UI label.
 

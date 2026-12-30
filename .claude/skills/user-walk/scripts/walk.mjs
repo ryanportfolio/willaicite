@@ -55,6 +55,7 @@ import { spawn } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { pathToFileURL, fileURLToPath } from 'node:url';
+import { homedir } from 'node:os';
 import { dirname, join, resolve, basename } from 'node:path';
 import { mkdirSync, readFileSync, writeFileSync, appendFileSync, existsSync, readdirSync, openSync, unlinkSync } from 'node:fs';
 
@@ -575,6 +576,16 @@ function resolvePkg(spec) {
 }
 
 async function launch() {
+  // one Chrome shared with other sessions; close() ends only this script's part of it
+  for (const file of [join(REPO, 'scripts', 'lib', 'shared-browser.mjs'), join(homedir(), '.claude', 'scripts', 'shared-browser', 'shared-browser.mjs')]) {
+    if (!existsSync(file)) continue;
+    try {
+      const { connectSharedChrome } = await import(pathToFileURL(file).href);
+      return { browser: await connectSharedChrome({ purpose: 'user-walk', playwright: resolvePkg('playwright-core') || resolvePkg('playwright') || undefined }), via: 'connectSharedChrome()' };
+    } catch (err) {
+      console.warn(`[walk] connectSharedChrome unavailable (${err.message}); launching a separate browser`);
+    }
+  }
   const launcher = join(REPO, 'scripts', 'lib', 'launch-chrome.mjs');
   if (existsSync(launcher)) {
     try {

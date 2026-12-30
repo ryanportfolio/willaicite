@@ -1,6 +1,6 @@
 # Builder brief template
 
-Brief one subagent per chapter, or per group of two or three chapters that share screens. Builders run in parallel because each owns its own files and its own browser. Fill in the brackets; keep every line, since subagents do not read the global or project instructions.
+Brief one subagent per chapter, or per group of two or three chapters that share screens. Builders run in parallel because each owns its own files and its own browser context. Fill in the brackets; keep every line, since subagents do not read the global or project instructions.
 
 ---
 
@@ -14,7 +14,7 @@ You are building [chapter ids] of the [product] walkthrough.
 
 **Paths:** absolute paths on every command; the working directory may reset between commands. Player URL: `http://127.0.0.1:[PORT]/player.html`. Run scripts as `cd [scratch] && node checks/<script>.mjs ...`.
 
-**Browser:** launch your own Chrome through the check scripts only (`checks/spot.mjs`, `checks/review-all.mjs`, `checks/determinism.mjs`). They open headed Chrome on the real GPU, parked offscreen at -2400,-2400 and muted (`--mute-audio`). Never headless, never minimized, and never a shared browser tool (an MCP browser or an app's built-in browser pane): another agent may own it. The scripts park the window offscreen by themselves; `CHROME_PLACE=here` shows it, for debugging only. Close every browser you open.
+**Browser:** open pages through the check scripts only (`checks/spot.mjs`, `checks/review-all.mjs`, `checks/determinism.mjs`). They join the Chrome all sessions share, each in its own context, or launch one: headed, on the real GPU, parked offscreen at -2400,-2400 and muted (`--mute-audio`). Never headless, never minimized, and never an interactive browser tool (an MCP browser or an app's built-in browser pane): another agent may own it. The scripts park the window offscreen by themselves; `CHROME_PLACE=here` shows it, for debugging only. Close every browser you open.
 
 **Screenshots:** `[<screenshots>/<project>/walkthrough/<chapter id>/]`. Create the folder. Look at your shots with your image-reading tool; do not report a visual result you did not look at.
 

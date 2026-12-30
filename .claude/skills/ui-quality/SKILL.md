@@ -32,4 +32,4 @@ Use the accompanying request as the target, including Claude's `$ARGUMENTS` when
 - Use WCAG sources only for what their criterion requires. Label craft, platform and AAA advice separately. The probe's `fail`, `review` and `advisory` labels are not owner-facing priorities.
 - Follow repository constraints and existing design decisions. Detect the stack from manifests before choosing implementation techniques. Report conflicting project decisions rather than silently replacing them.
 
-The probe uses headed Chrome, offscreen at `-2400,-2400` and muted. It uses the repository's `launchPlacedChrome()` when available; it never uses headless or minimized Chrome. Audit setup, commands, output interpretation and cleanup are all in [audit.md](references/audit.md).
+The probe uses headed Chrome, offscreen at `-2400,-2400` and muted. It connects to the Chrome all sessions share (`connectSharedChrome()`) when available; it never uses headless or minimized Chrome. Audit setup, commands, output interpretation and cleanup are all in [audit.md](references/audit.md).

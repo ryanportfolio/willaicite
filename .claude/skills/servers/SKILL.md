@@ -31,7 +31,7 @@ When the user asks "which port is X", answer from the folder and purpose columns
 node .claude/skills/servers/scripts/servers.mjs register --port 5173 --purpose "menu page preview"
 ```
 
-`launchPlacedChrome()` records its browsers itself; pass `purpose` to label them.
+`launchPlacedChrome()` records its browsers itself; pass `purpose` to label them. The Chrome from `connectSharedChrome()` serves every session: leave it running, it closes itself 60 seconds after the last one leaves.
 
 **Close.** Show the triage, recommend the safe group, and close what the user approves. Without `--yes` the script only prints the plan:
 

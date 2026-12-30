@@ -70,7 +70,7 @@ Write `.tmp/climb-loop/<slug>/contract.md`:
 - **Scripted floor**, after every edit, no judge call: axe-core clean on each view, WCAG AA contrast on text tokens, zero console errors, views outside the edit pixel-stable. If a gating floor check fails, do not run a judge round.
 - User names a numeric bar ("9/10") → record it in `state.json` only, translate to the default gate above. A lower bar may relax the gate (top two tiers, fewer categories) only after the user confirms which.
 
-Capture rig: headed Chrome on the real GPU via `launchPlacedChrome()` (`scripts/lib/launch-chrome.mjs`), never headless, never minimized, audio muted. Each parallel agent launches its own instance; an MCP browser is one per session, one driver at a time. Captures go to the screenshot folder the user's instructions name, else `.tmp/climb-loop/<slug>/captures/`. Reference captures taken once in round 0, reused unchanged.
+Capture rig: headed Chrome on the real GPU via `connectSharedChrome()` (`scripts/lib/shared-browser.mjs`), never headless, never minimized, audio muted. Parallel agents each use their own `browser.newContext()`; heavy 3D or frame-timing captures launch their own Chrome through `launchPlacedChrome()`. An MCP browser is one per session, one driver at a time. Captures go to the screenshot folder the user's instructions name, else `.tmp/climb-loop/<slug>/captures/`. Reference captures taken once in round 0, reused unchanged.
 
 ## 3. Judge brief
 

@@ -8,6 +8,7 @@
 import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 
 // --key value pairs, --flag booleans, repeated keys collect into arrays, the rest in _.
@@ -48,7 +49,22 @@ async function loadChromium() {
   throw new Error("playwright or playwright-core not found. Install one in the project (npm i -D playwright-core) or set WALKTHROUGH_PW_FROM to a folder that has it.");
 }
 
+// One Chrome shared with other sessions, when the project or this machine has the helper.
+async function connectShared() {
+  if (process.env.CHROME_PLACE === "here") return null; // a visible window needs its own browser
+  const from = process.env.WALKTHROUGH_PW_FROM && path.join(path.resolve(process.env.WALKTHROUGH_PW_FROM), "package.json");
+  const files = [path.join(process.cwd(), "scripts/lib/shared-browser.mjs"), path.join(os.homedir(), ".claude/scripts/shared-browser/shared-browser.mjs")];
+  for (const file of files) {
+    if (!fs.existsSync(file)) continue;
+    try { return await (await import(pathToFileURL(file).href)).connectSharedChrome({ purpose: "walkthrough check", playwright: from }); }
+    catch (err) { console.warn(`shared browser unavailable (${err.message}); launching a separate one`); }
+  }
+  return null;
+}
+
 export async function launch() {
+  const shared = await connectShared();
+  if (shared) return shared;
   const chromium = await loadChromium();
   const place = process.env.CHROME_PLACE === "here" ? [] : ["--window-position=-2400,-2400", "--window-size=1600,1100"];
   const args = [...place, "--mute-audio", "--disable-background-timer-throttling", "--disable-backgrounding-occluded-windows", "--disable-renderer-backgrounding"];

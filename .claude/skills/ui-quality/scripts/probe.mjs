@@ -17,7 +17,7 @@
    iframes.
 
    Headed Chrome only (headless renders through the CPU and hides GPU-only
-   bugs), offscreen and muted, through the repo's launchPlacedChrome() when it
+   bugs), offscreen and muted, through the shared Chrome or the repo's launchPlacedChrome() when it
    exists.
 
    Needs axe-core and playwright-core (or playwright). Install them for the run
@@ -35,6 +35,7 @@
    answer), or a check errored. */
 import { createRequire } from 'node:module';
 import { pathToFileURL, fileURLToPath } from 'node:url';
+import { homedir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { mkdirSync, readFileSync, writeFileSync, existsSync } from 'node:fs';
 
@@ -91,6 +92,18 @@ let launchedVia = '';
 async function launch() {
   // always offscreen: nothing here needs watching, and another placement would cover the operator's screen
   const place = 'offscreen';
+  // one Chrome shared with other sessions; close() ends only this script's part of it
+  for (const file of [join(REPO, 'scripts', 'lib', 'shared-browser.mjs'), join(homedir(), '.claude', 'scripts', 'shared-browser', 'shared-browser.mjs')]) {
+    if (!existsSync(file)) continue;
+    try {
+      const { connectSharedChrome } = await import(pathToFileURL(file).href);
+      const shared = await connectSharedChrome({ purpose: 'ui-quality probe', playwright: resolvePkg('playwright-core') || resolvePkg('playwright') || undefined });
+      launchedVia = 'connectSharedChrome()';
+      return shared;
+    } catch (err) {
+      console.warn(`[probe] connectSharedChrome unavailable (${err.message}); launching a separate browser`);
+    }
+  }
   const launcher = join(REPO, 'scripts', 'lib', 'launch-chrome.mjs');
   if (existsSync(launcher)) {
     try {

@@ -82,7 +82,7 @@ The player hides the stage from assistive tech and makes it inert, so copied `<b
 
 ### Visual check
 
-Each builder owns one browser: launch Chrome through the check scripts (`checks/spot.mjs`, `checks/review-all.mjs`), which open headed Chrome offscreen and muted. Never use a shared browser tool (an MCP browser or an app's built-in browser pane): another agent may own it. Screenshots go to [<screenshots>\project\walkthrough\<scene id>\]. Look at several `t` values in every theme, including the moments mid-transition, and fix what looks wrong before reporting. `window.__player.errors` lists anything your scene threw.
+Each builder owns one browser context: open pages through the check scripts (`checks/spot.mjs`, `checks/review-all.mjs`), which join the Chrome all sessions share or launch a headed one, offscreen and muted. Never use an interactive browser tool (an MCP browser or an app's built-in browser pane): another agent may own it. Screenshots go to [<screenshots>\project\walkthrough\<scene id>\]. Look at several `t` values in every theme, including the moments mid-transition, and fix what looks wrong before reporting. `window.__player.errors` lists anything your scene threw.
 
 ```bash
 node checks/spot.mjs --url http://127.0.0.1:PORT/player.html --out <screenshots>/project/walkthrough/ch5-read --name t4000 "scene=ch5-read&t=4000&theme=light"

@@ -14,7 +14,7 @@ Finds where first-time user wastes steps reaching each feature. Main session map
 - Walker agents still start in the repo and see its `CLAUDE.md` (Codex: `AGENTS.md`) and recent commit titles. So after each walker, run the driver's `check-walker` on its transcript; any tool call besides the driver and its screenshots → discard that walk, rerun with a fresh walker, note it in report.
 - No walker starts before [preconditions.md](references/preconditions.md) is done: target and the commit it serves, account or seeded data, skip list, allowed origins, time estimate stated.
 - Use a test account or seeded data only. Never act on real users' data.
-- Headed Chrome, offscreen, muted, through `scripts/walk.mjs` (uses repo's `launchPlacedChrome()` when present). Never headless, never minimized. Pass this line into every walker brief.
+- Headed Chrome, offscreen, muted, through `scripts/walk.mjs` (joins the Chrome all sessions share, `connectSharedChrome()`, when present). Never headless, never minimized. Pass this line into every walker brief.
 - One walk = one sample. Label single-walk findings `1 walk`; no pattern claims from one walk.
 - Job past 2× its estimate → stop walkers, report what finished, rethink.
 
@@ -25,7 +25,7 @@ Finds where first-time user wastes steps reaching each feature. Main session map
 2. **Preconditions + known-path replay.** [preconditions.md](references/preconditions.md). Main session replays each known path through driver → measured known steps, blocked origins, seconds per action → estimate. Broken known path → fix map or it is a finding.
 3. **Walk.** [walk-brief.md](references/walk-brief.md). One fresh walker per goal, max 4 at once, each own driver folder. One progress line per finished walker: `walked 3/9: export results: found, 7 actions (known 3)`.
 4. **Report.** [report.md](references/report.md) → `report.md` in run folder. Chat: top findings, each with next skill, + path to report.
-5. **Cleanup.** `stop` every driver (also after failures), `summary` on run folder, delete `auth.json`, confirm no walk Chrome left (`servers` skill where installed).
+5. **Cleanup.** `stop` every driver (also after failures), `summary` on run folder, delete `auth.json`, confirm no walk driver left (`servers` skill where installed); shared Chrome closes itself.
 
 ## Driver
 

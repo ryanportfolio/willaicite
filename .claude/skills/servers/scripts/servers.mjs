@@ -470,7 +470,7 @@ function analyze(snap, { oldHours = 12 } = {}) {
 
 /* Servers and automation browsers (the rows `wrapup` reads), without probes. */
 export function scan({ oldHours = 12 } = {}) {
-  return analyze(snapshot(), { oldHours }).units.filter((u) => u.kind === 'server' || u.browsers || u.recorded)
+  return analyze(snapshot(), { oldHours }).units.filter((u) => !isSharedBrowser(u.cmd) && (u.kind === 'server' || u.browsers || u.recorded))
     .sort((a, b) => (a.ports[0] || 1e9) - (b.ports[0] || 1e9));
 }
 
@@ -490,6 +490,9 @@ function probe(port, addrs = []) {
 
 const fmtAge = (h) => (h === null ? '?' : h < 1 ? `${Math.round(h * 60)}m` : h < 48 ? `${h}h` : `${Math.round(h / 24)}d`);
 
+// the background host of scripts/lib/shared-browser.mjs
+const isSharedBrowser = (cmd) => /shared-browser\.mjs["']?\s+--host\b/.test(cmd || '');
+
 /* keep | safe | probable, with a one-line reason. */
 function verdict(u, oldHours) {
   const age = fmtAge(u.ageH);
@@ -503,6 +506,7 @@ function verdict(u, oldHours) {
   const tail = (s) => [s, httpText && `answers ${httpText}`].filter(Boolean).join('; ');
   const helper = { 'playwright-mcp': 'Playwright MCP', codex: 'Codex runtime', vercel: 'vercel CLI', script: `script ${u.script || u.name}`, launcher: 'npm/npx launcher', browser: 'automation browser' }[u.kind];
 
+  if (isSharedBrowser(u.cmd)) return ['keep', 'the test Chrome all sessions share; closes itself 60 s after the last one leaves'];
   if (u.flags.includes('protected')) return ['keep', tail('protected in servers-protect.txt')];
   if (u.inUse.length) return ['keep', tail(`in use: ${u.inUse.slice(0, 2).map((x) => x.why).join('; ')}`)];
   if (u.flags.includes('gone')) return ['safe', tail(`its folder was deleted (${u.worktree})`)];
@@ -673,8 +677,8 @@ async function main(argv) {
     const exact = new Set();
     for (const w of wanted) {
       const pick = w === 'safe' ? t.units.filter((u) => u.verdict === 'safe')
-        : w === 'stale' ? t.units.filter((u) => u.flags.includes('gone') && !u.flags.includes('unknown'))
-        : w === 'old' ? t.units.filter((u) => (u.recorded || u.kind === 'browser') && (u.flags.includes('old') || u.flags.includes('gone')))
+        : w === 'stale' ? t.units.filter((u) => !isSharedBrowser(u.cmd) && u.flags.includes('gone') && !u.flags.includes('unknown'))
+        : w === 'old' ? t.units.filter((u) => !isSharedBrowser(u.cmd) && (u.recorded || u.kind === 'browser') && (u.flags.includes('old') || u.flags.includes('gone')))
         : /^pid:\d+$/.test(w) ? (() => {
           const pid = +w.slice(4);
           const unit = t.units.find((u) => u.pid === pid);

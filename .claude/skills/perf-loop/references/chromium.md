@@ -4,7 +4,7 @@ Read this when Chrome, Edge or another Chromium browser is the target and you ne
 
 ## Setup
 
-Launch through `launchPlacedChrome()` (`scripts/lib/launch-chrome.mjs`): headed Chrome on the real GPU, placed out of the operator's way, one browser per script, so parallel subagents each get their own. It needs `playwright` or `playwright-core`. DevTools insights also need `@paulirish/trace_engine`, the trace engine from the DevTools Performance panel published to npm.
+Launch through `launchPlacedChrome()` (`scripts/lib/launch-chrome.mjs`): headed Chrome on the real GPU, placed out of the operator's way, one browser per script. Measurements never use the shared Chrome (`connectSharedChrome()`): other jobs in it change the numbers. It needs `playwright` or `playwright-core`. DevTools insights also need `@paulirish/trace_engine`, the trace engine from the DevTools Performance panel published to npm.
 
 This workflow grants no permission to install tools. If a package is missing, ask; with approval, `npm i --no-save playwright-core @paulirish/trace_engine` keeps them out of `package.json`. In an unattended run without them, record insights as not measured and work from raw trace events or the CDP calls below.
 

@@ -4,7 +4,8 @@
 
 Run WebGL checks in headed Chrome on the real GPU. Headless Chromium renders WebGL through SwiftShader on the CPU, which burns the machine and makes frame timings meaningless.
 
-- **Launcher.** If the repository has `scripts/lib/launch-chrome.mjs`, use its `launchPlacedChrome({ place: 'offscreen', channel: 'chrome' })`. Otherwise launch with `--window-position=-2400,-2400 --mute-audio` plus `--disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-renderer-backgrounding`.
+- **Shared Chrome for ordinary checks.** Layout, text, static captures and contact sheets join the test Chrome all sessions share: `connectSharedChrome()` (repo `scripts/lib/shared-browser.mjs`, else `~/.claude/scripts/shared-browser/shared-browser.mjs`), in your own `browser.newContext()`. With neither helper, launch Chrome with `--window-position=-2400,-2400 --mute-audio`.
+- **Own Chrome for the rest.** Frame timing, heavy WebGL and tab capture open a separate one. If the repository has `scripts/lib/launch-chrome.mjs`, use its `launchPlacedChrome({ place: 'offscreen', channel: 'chrome' })`. Otherwise launch with `--window-position=-2400,-2400 --mute-audio` plus `--disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-renderer-backgrounding`.
 - **Never minimize the window instead.** A minimized window drops `requestAnimationFrame` to 1 fps.
 - **Placement is in the environment.** Honor `CHROME_PLACE` when it is set, and pass the placement to any subagent or Codex brief that opens a browser, since they don't inherit it.
 - **Screenshots.** Save them where the machine's rules say (for example a screenshots drive), not in the repository.
